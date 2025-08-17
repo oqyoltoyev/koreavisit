@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Koreya Tashrif Markazi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/png" href="https://i.ibb.co/k6wx4YyM/607749-middle-removebg-preview.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .section { display: none; }
+        .section.active { display: block; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-blue-20 to-indigo-600 rounded-xl flex items-center justify-center">
+                        <img src="https://i.ibb.co/k6wx4YyM/607749-middle-removebg-preview.png" alt="logo">
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-xl text-gray-900">Admin Dashboard</h1>
+                        <p class="text-sm text-gray-600">Korea visit</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm text-gray-600">Xush kelibsiz, {{ session.admin_username }}</span>
+                    <a href="{{ url_for('admin_logout') }}" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm transition-colors">
+                        Chiqish
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex">
+        <!-- Sidebar -->
+        <nav class="w-64 bg-white shadow-sm min-h-screen">
+            <div class="p-6">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="#dashboard" class="nav-link flex items-center space-x-3 text-gray-700 p-3 rounded-lg hover:bg-gray-100 transition-colors active">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#news" class="nav-link flex items-center space-x-3 text-gray-700 p-3 rounded-lg hover:bg-gray-100 transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path>
+                            </svg>
+                            <span>Yangiliklar</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#applications" class="nav-link flex items-center space-x-3 text-gray-700 p-3 rounded-lg hover:bg-gray-100 transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                            <span>Kurs Arizalari</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#messages" class="nav-link flex items-center space-x-3 text-gray-700 p-3 rounded-lg hover:bg-gray-100 transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                            <span>Xabarlar</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#testimonials" class="nav-link flex items-center space-x-3 text-gray-700 p-3 rounded-lg hover:bg-gray-100 transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                            </svg>
+                            <span>Mijoz Fikrlari</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-8">
+            <!-- Dashboard Section -->
+            <div id="dashboard-section" class="section active">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-gray-900">Dashboard</h2>
+                    <p class="text-gray-600">Sayt statistikasi va umumiy ma'lumotlar</p>
+                </div>
+                
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <div class="flex items-center">
+                            <div class="p-2 bg-blue-100 rounded-lg">
+                                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-600">Jami Arizalar</p>
+                                <p class="text-2xl font-semibold text-gray-900">{{ stats.total_applications }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <div class="flex items-center">
+                            <div class="p-2 bg-yellow-100 rounded-lg">
+                                <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-600">Kutilayotgan Arizalar</p>
+                                <p class="text-2xl font-semibold text-gray-900">{{ stats.pending_applications }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <div class="flex items-center">
+                            <div class="p-2 bg-green-100 rounded-lg">
+                                <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-600">Jami Xabarlar</p>
+                                <p class="text-2xl font-semibold text-gray-900">{{ stats.total_messages }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <div class="flex items-center">
+                            <div class="p-2 bg-purple-100 rounded-lg">
+                                <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path>
+                                </svg>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-600">Faol Yangiliklar</p>
+                                <p class="text-2xl font-semibold text-gray-900">{{ stats.active_news }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- News Section -->
+            <div id="news-section" class="section">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="flex items-center justify-between p-6 border-b border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-900">Yangiliklar boshqaruvi</h3>
+                        <button id="addNewsBtn" class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-4 py-2 rounded-lg hover:from-blue-700 hover:to-indigo-700 transition-all duration-200 flex items-center">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                            </svg>
+                            Yangilik qo'shish
+                        </button>
+                    </div>
+
+                    <div class="p-6">
+                        <div id="newsList" class="space-y-4">
+                            <!-- News items will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Applications Section -->
+            <div id="applications-section" class="section">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="flex items-center justify-between p-6 border-b border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-900">Kurs arizalari</h3>
+                        <div class="flex space-x-2">
+                            <select id="applicationStatusFilter" class="px-3 py-2 border border-gray-300 rounded-lg text-sm">
+                                <option value="">Barcha holatlar</option>
+                                <option value="pending">Kutilmoqda</option>
+                                <option value="approved">Tasdiqlangan</option>
+                                <option value="rejected">Rad etilgan</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="p-6">
+                        <div id="applicationsList" class="space-y-4">
+                            <!-- Applications will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages Section -->
+            <div id="messages-section" class="section">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="flex items-center justify-between p-6 border-b border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-900">Xabarlar</h3>
+                        <div class="flex space-x-2">
+                            <select id="messageStatusFilter" class="px-3 py-2 border border-gray-300 rounded-lg text-sm">
+                                <option value="">Barcha holatlar</option>
+                                <option value="unread">O'qilmagan</option>
+                                <option value="read">O'qilgan</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="p-6">
+                        <div id="messagesList" class="space-y-4">
+                            <!-- Messages will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonials Section -->
+            <div id="testimonials-section" class="section">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="flex items-center justify-between p-6 border-b border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-900">Mijoz fikrlari</h3>
+                        <div class="flex space-x-2">
+                            <select id="testimonialStatusFilter" class="px-3 py-2 border border-gray-300 rounded-lg text-sm">
+                                <option value="">Barcha holatlar</option>
+                                <option value="pending">Kutilmoqda</option>
+                                <option value="approved">Tasdiqlangan</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="p-6">
+                        <div id="testimonialsList" class="space-y-4">
+                            <!-- Testimonials will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- News Modal -->
+    <div id="newsModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-8">
+            <h3 class="text-2xl font-bold text-gray-900 mb-6" id="newsModalTitle">Yangilik qo'shish</h3>
+            <form id="newsForm" class="space-y-4">
+                <input type="hidden" id="newsId" name="newsId">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Sarlavha</label>
+                    <input type="text" id="newsTitle" name="title" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Matn</label>
+                    <textarea id="newsContent" name="content" rows="6" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Rasm URL</label>
+                    <input type="url" id="newsImage" name="image_url" placeholder="https://..."
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg 
+                        focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                
+                <div class="flex items-center">
+                    <input type="checkbox" id="newsActive" name="is_active" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                    <label for="newsActive" class="ml-2 block text-sm text-gray-900">Faol</label>
+                </div>
+                
+                <div class="flex space-x-4">
+                    <button type="button" id="cancelNewsBtn" class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-700 py-3 rounded-lg font-medium transition-colors">
+                        Bekor Qilish
+                    </button>
+                    <button type="submit" class="flex-1 bg-blue-500 hover:bg-blue-600 text-white py-3 rounded-lg font-medium transition-colors">
+                        Saqlash
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-x-full transition-transform duration-300 z-50">
+        <span id="notificationMessage"></span>
+    </div>
+
+    <script>
+        // Navigation functionality
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active', 'bg-blue-100', 'text-blue-600'));
+                
+                // Add active class to clicked link
+                this.classList.add('active', 'bg-blue-100', 'text-blue-600');
+                
+                // Hide all sections
+                document.querySelectorAll('.section').forEach(section => section.classList.remove('active'));
+                
+                // Show target section
+                const target = this.getAttribute('href').substring(1);
+                document.getElementById(target + '-section').classList.add('active');
+                
+                // Load data for specific sections
+                if (target === 'news') {
+                    loadNews();
+                } else if (target === 'applications') {
+                    loadApplications();
+                } else if (target === 'messages') {
+                    loadMessages();
+                } else if (target === 'testimonials') {
+                    loadTestimonials();
+                }
+            });
+        });
+
+        // Notification function
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const messageEl = document.getElementById('notificationMessage');
+            
+            messageEl.textContent = message;
+            notification.className = `fixed top-4 right-4 px-6 py-3 rounded-lg shadow-lg transform transition-transform duration-300 z-50 ${
+                type === 'success' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'
+            }`;
+            
+            notification.classList.remove('translate-x-full');
+            
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+            }, 3000);
+        }
+
+        // News functionality
+        let editingNewsId = null;
+
+        document.getElementById('addNewsBtn').addEventListener('click', function() {
+            editingNewsId = null;
+            document.getElementById('newsModalTitle').textContent = 'Yangilik qo\'shish';
+            document.getElementById('newsForm').reset();
+            document.getElementById('newsActive').checked = true;
+            document.getElementById('newsModal').classList.remove('hidden');
+            document.getElementById('newsModal').classList.add('flex');
+        });
+
+        document.getElementById('cancelNewsBtn').addEventListener('click', function() {
+            document.getElementById('newsModal').classList.add('hidden');
+            document.getElementById('newsModal').classList.remove('flex');
+        });
+
+        document.getElementById('newsForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = {
+                title: formData.get('title'),
+                content: formData.get('content'),
+                image_url: formData.get('image_url'), 
+                is_active: formData.get('is_active') === 'on'
+            };
+            
+            try {
+                const url = editingNewsId ? `/control/api/news/${editingNewsId}` : '/control/api/news';
+                const method = editingNewsId ? 'PUT' : 'POST';
+                
+                const response = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showNotification(result.message, 'success');
+                    document.getElementById('newsModal').classList.add('hidden');
+                    document.getElementById('newsModal').classList.remove('flex');
+                    loadNews();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showNotification('Xatolik yuz berdi', 'error');
+            }
+        });
+
+        async function loadNews() {
+            try {
+                const response = await fetch('/control/api/news');
+                const news = await response.json();
+                
+                const newsList = document.getElementById('newsList');
+                newsList.innerHTML = '';
+                
+                if (news.length === 0) {
+                    newsList.innerHTML = '<p class="text-gray-500 text-center py-8">Hozircha yangiliklar yo\'q</p>';
+                    return;
+                }
+                
+                news.forEach(item => {
+                    const newsCard = document.createElement('div');
+                    newsCard.className = 'bg-gray-50 rounded-lg p-4 border border-gray-200';
+                    newsCard.innerHTML = `
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <h4 class="font-semibold text-gray-900">${item.title}</h4>
+                                    <span class="px-2 py-1 text-xs rounded-full ${item.is_active ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
+                                        ${item.is_active ? 'Faol' : 'Nofaol'}
+                                    </span>
+                                </div>
+                                <p class="text-gray-600 mb-2">${item.content}</p>
+                                <div class="text-xs text-gray-500">
+                                    Yaratilgan: ${item.created_at} | Yangilangan: ${item.updated_at}
+                                </div>
+                            </div>
+                            <div class="flex flex-col space-y-2 ml-4">
+                                <button onclick="editNews(${item.id}, '${item.title}', '${item.content}', ${item.is_active})" class="text-blue-600 hover:text-blue-800 p-1 text-xs">
+                                    Tahrirlash
+                                </button>
+                                <button onclick="deleteNews(${item.id})" class="text-red-600 hover:text-red-800 p-1 text-xs">
+                                    O'chirish
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    newsList.appendChild(newsCard);
+                });
+            } catch (error) {
+                console.error('Error loading news:', error);
+                showNotification('Yangiliklar yuklanmadi', 'error');
+            }
+        }
+
+        function editNews(id, title, content, isActive) {
+            editingNewsId = id;
+            document.getElementById('newsModalTitle').textContent = 'Yangilikni tahrirlash';
+            document.getElementById('newsTitle').value = title;
+            document.getElementById('newsContent').value = content;
+            document.getElementById('newsActive').checked = isActive;
+            document.getElementById('newsModal').classList.remove('hidden');
+            document.getElementById('newsModal').classList.add('flex');
+        }
+
+        async function deleteNews(id) {
+            if (!confirm('Ushbu yangilikni o\'chirishga ishonchingiz komilmi?')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/control/api/news/${id}`, {
+                    method: 'DELETE'
+                });
+                
+                const result = await response.json();
+                if (result.success) {
+                    showNotification(result.message, 'success');
+                    loadNews();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showNotification('Xatolik yuz berdi', 'error');
+            }
+        }
+
+        // Applications functionality
+        document.getElementById('applicationStatusFilter').addEventListener('change', loadApplications);
+
+        async function loadApplications() {
+            try {
+                const response = await fetch('/control/api/applications');
+                const applications = await response.json();
+                
+                const filter = document.getElementById('applicationStatusFilter').value;
+                const filteredApplications = filter ? applications.filter(app => app.status === filter) : applications;
+                
+                const applicationsList = document.getElementById('applicationsList');
+                applicationsList.innerHTML = '';
+                
+                if (filteredApplications.length === 0) {
+                    applicationsList.innerHTML = '<p class="text-gray-500 text-center py-8">Hozircha arizalar yo\'q</p>';
+                    return;
+                }
+                
+                filteredApplications.forEach(app => {
+                    const statusColors = {
+                        'pending': 'bg-yellow-100 text-yellow-800',
+                        'approved': 'bg-green-100 text-green-800',
+                        'rejected': 'bg-red-100 text-red-800'
+                    };
+                    
+                    const statusTexts = {
+                        'pending': 'Kutilmoqda',
+                        'approved': 'Tasdiqlangan',
+                        'rejected': 'Rad etilgan'
+                    };
+                    
+                    const appCard = document.createElement('div');
+                    appCard.className = 'bg-gray-50 rounded-lg p-4 border border-gray-200';
+                    appCard.innerHTML = `
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <h4 class="font-semibold text-gray-900">${app.full_name}</h4>
+                                    <span class="px-2 py-1 text-xs rounded-full ${statusColors[app.status]}">
+                                        ${statusTexts[app.status]}
+                                    </span>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-gray-600 mb-2">
+                                    <div><strong>Email:</strong> ${app.email}</div>
+                                    <div><strong>Telefon:</strong> ${app.phone}</div>
+                                    <div><strong>Kurs turi:</strong> ${app.course_type}</div>
+                                    <div><strong>Sana:</strong> ${app.created_at}</div>
+                                </div>
+                                ${app.message ? `<p class="text-sm text-gray-600 mb-2"><strong>Xabar:</strong> ${app.message}</p>` : ''}
+                            </div>
+                            <div class="flex flex-col space-y-2 ml-4">
+                                <select onchange="updateApplicationStatus(${app.id}, this.value)" class="text-xs px-2 py-1 border border-gray-300 rounded">
+                                    <option value="pending" ${app.status === 'pending' ? 'selected' : ''}>Kutilmoqda</option>
+                                    <option value="approved" ${app.status === 'approved' ? 'selected' : ''}>Tasdiqlash</option>
+                                    <option value="rejected" ${app.status === 'rejected' ? 'selected' : ''}>Rad etish</option>
+                                </select>
+                                <button onclick="deleteApplication(${app.id})" class="text-red-600 hover:text-red-800 p-1 text-xs">
+                                    O'chirish
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    applicationsList.appendChild(appCard);
+                });
+            } catch (error) {
+                console.error('Error loading applications:', error);
+                showNotification('Arizalar yuklanmadi', 'error');
+            }
+        }
+
+        async function updateApplicationStatus(id, status) {
+            try {
+                const response = await fetch(`/control/api/applications/${id}/status`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ status })
+                });
+                
+                const result = await response.json();
+                if (result.success) {
+                    showNotification(result.message, 'success');
+                    loadApplications();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showNotification('Xatolik yuz berdi', 'error');
+            }
+        }
+
+        async function deleteApplication(id) {
+            if (!confirm('Ushbu arizani o\'chirishga ishonchingiz komilmi?')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/control/api/applications/${id}`, {
+                    method: 'DELETE'
+                });
+                
+                const result = await response.json();
+                if (result.success) {
+                    showNotification(result.message, 'success');
+                    loadApplications();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showNotification('Xatolik yuz berdi', 'error');
+            }
+        }
+
+        // Messages functionality
+        document.getElementById('messageStatusFilter').addEventListener('change', loadMessages);
+
+        async function loadMessages() {
+            try {
+                const response = await fetch('/control/api/messages');
+                const messages = await response.json();
+                
+                const filter = document.getElementById('messageStatusFilter').value;
+                const filteredMessages = filter ? messages.filter(msg => msg.status === filter) : messages;
+                
+                const messagesList = document.getElementById('messagesList');
+                messagesList.innerHTML = '';
+                
+                if (filteredMessages.length === 0) {
+                    messagesList.innerHTML = '<p class="text-gray-500 text-center py-8">Hozircha xabarlar yo\'q</p>';
+                    return;
+                }
+                
+                filteredMessages.forEach(msg => {
+                    const statusColors = {
+                        'unread': 'bg-red-100 text-red-800',
+                        'read': 'bg-green-100 text-green-800'
+                    };
+                    
+                    const statusTexts = {
+                        'unread': 'O\'qilmagan',
+                        'read': 'O\'qilgan'
+                    };
+                    
+                    const msgCard = document.createElement('div');
+                    msgCard.className = 'bg-gray-50 rounded-lg p-4 border border-gray-200';
+                    msgCard.innerHTML = `
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <h4 class="font-semibold text-gray-900">${msg.name}</h4>
+                                    <span class="px-2 py-1 text-xs rounded-full ${statusColors[msg.status]}">
+                                        ${statusTexts[msg.status]}
+                                    </span>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-gray-600 mb-2">
+                                    <div><strong>Email:</strong> ${msg.email}</div>
+                                    <div><strong>Sana:</strong> ${msg.created_at}</div>
+                                </div>
+                                <div class="text-sm text-gray-600 mb-2"><strong>Mavzu:</strong> ${msg.subject}</div>
+                                <p class="text-sm text-gray-600">${msg.message}</p>
+                            </div>
+                            <div class="flex flex-col space-y-2 ml-4">
+                                <select onchange="updateMessageStatus(${msg.id}, this.value)" class="text-xs px-2 py-1 border border-gray-300 rounded">
+                                    <option value="unread" ${msg.status === 'unread' ? 'selected' : ''}>O'qilmagan</option>
+                                    <option value="read" ${msg.status === 'read' ? 'selected' : ''}>O'qilgan</option>
+                                </select>
+                                <button onclick="deleteMessage(${msg.id})" class="text-red-600 hover:text-red-800 p-1 text-xs">
+                                    O'chirish
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    messagesList.appendChild(msgCard);
+                });
+            } catch (error) {
+                console.error('Error loading messages:', error);
+                showNotification('Xabarlar yuklanmadi', 'error');
+            }
+        }
+
+        async function updateMessageStatus(id, status) {
+            try {
+                const response = await fetch(`/control/api/messages/${id}/status`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ status })
+                });
+                
+                const result = await response.json();
+                if (result.success) {
+                    showNotification(result.message, 'success');
+                    loadMessages();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showNotification('Xatolik yuz berdi', 'error');
+            }
+        }
+
+        async function deleteMessage(id) {
+            if (!confirm('Ushbu xabarni o\'chirishga ishonchingiz komilmi?')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/control/api/messages/${id}`, {
+                    method: 'DELETE'
+                });
+                
+                const result = await response.json();
+                if (result.success) {
+                    showNotification(result.message, 'success');
+                    loadMessages();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showNotification('Xatolik yuz berdi', 'error');
+            }
+        }
+
+        // Testimonials functionality
+        document.getElementById('testimonialStatusFilter').addEventListener('change', loadTestimonials);
+
+        async function loadTestimonials() {
+            try {
+                const response = await fetch('/control/api/testimonials');
+                const testimonials = await response.json();
+                
+                const filter = document.getElementById('testimonialStatusFilter').value;
+                const filteredTestimonials = filter ? 
+                    testimonials.filter(test => filter === 'approved' ? test.is_approved : !test.is_approved) : 
+                    testimonials;
+                
+                const testimonialsList = document.getElementById('testimonialsList');
+                testimonialsList.innerHTML = '';
+                
+                if (filteredTestimonials.length === 0) {
+                    testimonialsList.innerHTML = '<p class="text-gray-500 text-center py-8">Hozircha fikrlar yo\'q</p>';
+                    return;
+                }
+                
+                filteredTestimonials.forEach(test => {
+                    const testCard = document.createElement('div');
+                    testCard.className = 'bg-gray-50 rounded-lg p-4 border border-gray-200';
+                    testCard.innerHTML = `
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <h4 class="font-semibold text-gray-900">${test.name}</h4>
+                                    <span class="px-2 py-1 text-xs rounded-full ${test.is_approved ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}">
+                                        ${test.is_approved ? 'Tasdiqlangan' : 'Kutilmoqda'}
+                                    </span>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-gray-600 mb-2">
+                                    <div><strong>Lavozim:</strong> ${test.position || 'Ko\'rsatilmagan'}</div>
+                                    <div><strong>Reyting:</strong> ${'★'.repeat(test.rating)}${'☆'.repeat(5-test.rating)}</div>
+                                    <div><strong>Sana:</strong> ${test.created_at}</div>
+                                </div>
+                                <p class="text-sm text-gray-600">${test.content}</p>
+                            </div>
+                            <div class="flex flex-col space-y-2 ml-4">
+                                <button onclick="toggleTestimonialApproval(${test.id}, ${!test.is_approved})" 
+                                        class="text-xs px-2 py-1 rounded ${test.is_approved ? 'bg-yellow-100 text-yellow-800' : 'bg-green-100 text-green-800'}">
+                                    ${test.is_approved ? 'Bekor qilish' : 'Tasdiqlash'}
+                                </button>
+                                <button onclick="deleteTestimonial(${test.id})" class="text-red-600 hover:text-red-800 p-1 text-xs">
+                                    O'chirish
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    testimonialsList.appendChild(testCard);
+                });
+            } catch (error) {
+                console.error('Error loading testimonials:', error);
+                showNotification('Fikrlar yuklanmadi', 'error');
+            }
+        }
+
+        async function toggleTestimonialApproval(id, isApproved) {
+            try {
+                const response = await fetch(`/control/api/testimonials/${id}/approve`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ is_approved: isApproved })
+                });
+                
+                const result = await response.json();
+                if (result.success) {
+                    showNotification(result.message, 'success');
+                    loadTestimonials();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showNotification('Xatolik yuz berdi', 'error');
+            }
+        }
+
+        async function deleteTestimonial(id) {
+            if (!confirm('Ushbu fikrni o\'chirishga ishonchingiz komilmi?')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/control/api/testimonials/${id}`, {
+                    method: 'DELETE'
+                });
+                
+                const result = await response.json();
+                if (result.success) {
+                    showNotification(result.message, 'success');
+                    loadTestimonials();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showNotification('Xatolik yuz berdi', 'error');
+            }
+        }
+
+        // Load initial data
+        loadNews();
+    </script>
+</body>
+</html>
